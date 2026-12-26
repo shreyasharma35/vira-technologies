@@ -29,3 +29,13 @@ Thumbs.db
 # Editor settings
 .vscode/
 .idea/
+
+# SQLite database
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# Gmail MCP secrets (add your values to .env.local)
+GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET
+GOOGLE_ACCESS_TOKEN

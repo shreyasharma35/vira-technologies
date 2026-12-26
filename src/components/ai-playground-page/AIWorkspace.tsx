@@ -2,8 +2,8 @@
 
 import { useState } from 'react'
 import { Brain, FileText, Lightbulb, MessageSquare, Info } from 'lucide-react'
-import { AI_TOOLS_CONFIG, PREVIEW_DISCLAIMER } from '../../lib/ai/config'
-import { previewAIClient } from '../../lib/ai/previewClient'
+import { AI_TOOLS_CONFIG } from '../../lib/ai/config'
+import { productionAIClient } from '../../lib/ai/productionClient'
 import type { AIToolId } from '../../lib/ai/types'
 import BusinessAssistantTool from './tools/BusinessAssistantTool'
 import ContentGeneratorTool from './tools/ContentGeneratorTool'
@@ -47,13 +47,10 @@ export default function AIWorkspace() {
             <div className="flex items-center gap-2.5 text-xs sm:text-sm text-sand">
               <Info className="w-4 h-4 text-copper flex-shrink-0" />
               <span>
-                <strong className="text-ivory">PREVIEW MODE — AI INTEGRATION COMING SOON:</strong>{' '}
-                {PREVIEW_DISCLAIMER}
+                <strong className="text-ivory">LIVE AI MODE:</strong>{' '}
+                Connected to OpenAI backend via {currentConfig.proposedEndpoint}
               </span>
             </div>
-            <span className="text-[11px] font-mono text-copper whitespace-nowrap">
-              Future endpoint: {currentConfig.proposedEndpoint}
-            </span>
           </div>
 
           {/* 4-Tool Tab Navigation */}
@@ -114,15 +111,15 @@ export default function AIWorkspace() {
             </div>
 
             {activeTool === 'business-assistant' && (
-              <BusinessAssistantTool client={previewAIClient} />
+              <BusinessAssistantTool client={productionAIClient} />
             )}
             {activeTool === 'content-generator' && (
-              <ContentGeneratorTool client={previewAIClient} />
+              <ContentGeneratorTool client={productionAIClient} />
             )}
             {activeTool === 'idea-generator' && (
-              <IdeaGeneratorTool client={previewAIClient} />
+              <IdeaGeneratorTool client={productionAIClient} />
             )}
-            {activeTool === 'chatbot' && <ChatbotTool client={previewAIClient} />}
+            {activeTool === 'chatbot' && <ChatbotTool client={productionAIClient} />}
           </div>
         </div>
       </div>
